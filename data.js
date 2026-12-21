@@ -29,5 +29,5 @@ const PRODUCTS = [
  {id:"o1",cat:"ondulees",name:"Body Wave",desc:"Des ondulations larges et douces pour un volume naturel.",pricesByLength:BUNDLE_PRICES,photo:PHOTOS.wavy,lengths:L,textures:["Ondulé large","Ondulé serré"]},
  {id:"b1",cat:"bouclees",name:"Mèches bouclées Boucle",desc:"Des boucles souples et définies.",pricesByLength:BUNDLE_PRICES,photo:PHOTOS.curly,lengths:L,textures:["Boucle souple","Boucle serrée"]},
  {id:"c1",cat:"curly",name:"Mèches curly Cacao",desc:"Un curly dense pour beaucoup de volume.",pricesByLength:BUNDLE_PRICES,photo:PHOTOS.curly,lengths:L,textures:["Curly 3B","Curly 3C"]},
- {id:"c2",cat:"extensions",name:"Perruque Lace WIGS",desc:"Une perruque lace au rendu naturel, facile à coiffer.",price:66,photo:PHOTOS.lace,lengths:L,textures:["Curly léger"]},
+ {id:"c2",cat:"extensions",name:"Perruque Lace WIGS",desc:"Une perruque lace au rendu naturel, facile à coiffer.",price:66,photo:PHOTOS.lace,lengths:L,textures:["Curly léger"]}
 ];

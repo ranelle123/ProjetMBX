@@ -12,8 +12,8 @@ const orderWhatsAppMessage=o=>`Bonjour, le paiement de ma commande ${o.id} a bie
 const slot=(t,cls="")=>`<div class="ph ${cls}">${t}</div>`;
 const photoSlot=(src,alt,cls="")=>`<div class="ph photo ${cls}"><img src="${src}" alt="${alt}"></div>`;
 const img=(p,t)=>p.photo?photoSlot(p.photo,p.name):slot(t||"Photo à venir");
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1800)}
-function add(id,len,tex,color,qty=1){const k=cart.find(i=>i.id===id&&i.len===len&&i.tex===tex&&i.color===color);k?k.qty+=qty:cart.push({id,len,tex,color,qty});save();upd();toast("Ajouté au panier")}
+function toast(m,showCartLink=false){const t=$("#toast");t.textContent=m;if(showCartLink){const link=document.createElement("a");link.href="#panier";link.className="btn toast-cart";link.textContent="Voir le panier";t.appendChild(document.createTextNode(" "));t.appendChild(link)}t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),showCartLink?5000:1800)}
+function add(id,len,tex,color,qty=1){const k=cart.find(i=>i.id===id&&i.len===len&&i.tex===tex&&i.color===color);k?k.qty+=qty:cart.push({id,len,tex,color,qty});save();upd();toast("Ajouté au panier",true)}
 function upd(){$("#count").textContent=cart.reduce((s,i)=>s+i.qty,0)}
 
 const card=p=>`<article class="card"><a href="#produit-${p.id}" style="text-decoration:none">${img(p)}</a><div class="in"><h3>${p.name}</h3><div>${p.desc}</div><div class="price">À partir de ${fmt(startingPrice(p))}${p.pricesByLength?" la boule":""}</div><a class="btn" href="#produit-${p.id}">Choisir les options</a></div></article>`;
@@ -77,6 +77,7 @@ function initPayPal(){
   container.innerHTML="";
   if(!window.paypal)return;
   window.paypal.Buttons({
+   fundingSource:window.paypal.FUNDING.PAYPAL,
    style:{layout:"vertical",color:"gold",shape:"pill",label:"paypal"},
    createOrder:(data,actions)=>actions.order.create({
     purchase_units:[{
@@ -100,7 +101,7 @@ function initPayPal(){
  if(paypalSdkLoading)return;
  paypalSdkLoading=true;
  const script=document.createElement("script");
- script.src=`https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(CONFIG.paypalClientId)}&currency=EUR&intent=capture`;
+ script.src=`https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(CONFIG.paypalClientId)}&currency=EUR&intent=capture&disable-funding=card,credit`;
  script.onload=()=>{paypalSdkLoading=false;initPayPal()};
  script.onerror=()=>{paypalSdkLoading=false;container.innerHTML="<p class=\"note\">Impossible de charger PayPal. Vérifiez votre connexion Internet.</p>"};
  document.head.appendChild(script);
@@ -138,11 +139,21 @@ document.addEventListener("submit",e=>{
  if(!p||!len||!tex||!color||!Number.isInteger(qty)||qty<1){form.reportValidity();return}
  add(p.id,len,tex,color,qty);
 });
+document.addEventListener("invalid",e=>{
+ const field=e.target;
+ if(!field.form||field.form.id!=="productOptions")return;
+ const messages={sl:"Veuillez sélectionner une longueur.",st:"Veuillez sélectionner une texture.",sc:"Veuillez sélectionner une couleur.",sq:"Veuillez saisir une quantité entière d’au moins 1."};
+ field.setCustomValidity(messages[field.id]||"Veuillez vérifier ce champ.");
+},true);
+document.addEventListener("input",e=>{
+ if(e.target.form&&e.target.form.id==="productOptions")e.target.setCustomValidity("");
+});
 document.addEventListener("change",e=>{
+ if(e.target.form&&e.target.form.id==="productOptions")e.target.setCustomValidity("");
  if(e.target.id!=="sl")return;
- const button=$("#addDetail");
- if(!button)return;
- const p=P(button.dataset.id);
+ const form=$("#productOptions");
+ if(!form)return;
+ const p=P(form.dataset.id);
  if(p)$("#detailPrice").textContent=priceLabel(p,e.target.value);
 });
 /* À appeler UNIQUEMENT par l’intégration PayPal, après vérification serveur de la capture du paiement. */

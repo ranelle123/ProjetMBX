@@ -82,9 +82,11 @@ footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr
 #paypal-button-container{margin-top:16px}
 footer a{display:block;text-decoration:none;color:#d9c7ae;padding:3px 0}footer a:hover{color:#fff}
 .wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;background:var(--caramel);color:#241812;padding:12px 18px;border-radius:99px;text-decoration:none;font-weight:500;box-shadow:0 4px 14px #0004}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 18px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
-#toast.on{opacity:1}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);padding:10px 18px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast .toast-cart{flex:0 0 auto;white-space:nowrap}
+#toast.on{opacity:1;pointer-events:auto}
 .hero h1,.hero .intro{animation:rise .8s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @media (max-width:760px){.hero .wrap,.two,.detail{grid-template-columns:1fr}.hero .wrap{gap:0}.tiles{grid-template-columns:repeat(2,1fr)}.tile span{font-size:1.05rem}.insta{grid-template-columns:repeat(3,1fr)}section{padding:44px 0}}
+@media (max-width:420px){#toast{gap:8px;padding:8px 10px}#toast .toast-cart{padding:10px 14px;font-size:.85rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
